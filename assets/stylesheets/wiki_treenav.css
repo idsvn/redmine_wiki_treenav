@@ -1,30 +1,7 @@
-#main.collapsedwikitreenav #wiki-treenav {
-  width: 0;
-  padding-right: 0
-}
-
-#main.collapsedwikitreenav #wiki-treenav-switch-button.icon-arrow-right {
-  transform: rotate(0deg);
-}
-
-#main.collapsedwikitreenav #wiki-treenav-wrapper {
-  display: none;
-}
-
+/* Addy: rendered inside #sidebar, so no column width / background / border. */
 #wiki-treenav {
-  font-size: 0.8125rem;
-  flex-shrink: 0;
-  padding-left: 20px;
-  background: #f9fafb;
-  border-right: 1px solid #d0d7de
+  margin: 4px 0 16px;
 }
-
-@media screen and (min-width: 0px) and (max-width: 1089px) {#wiki-treenav{width: 22%;}}
-@media screen and (min-width: 1090px) and (max-width: 1279px) {#wiki-treenav{width: 240px;}}
-@media screen and (min-width: 1280px) and (max-width: 1599px) {#wiki-treenav{width: 280px;}}
-@media screen and (min-width: 1600px) and (max-width: 1919px) {#wiki-treenav{width: 320px;}}
-@media screen and (min-width: 1920px) and (max-width: 2559px) {#wiki-treenav{width: 360px;}}
-@media screen and (min-width: 2560px) {#wiki-treenav{width: 380px;}}
 
 #wiki-treenav a.icon {
   text-decoration: none;
@@ -53,7 +30,7 @@
 }
 
 #wiki-treenav-wrapper {
-    margin-left: -12px;
+    margin-left: 0;
 }
 
 #wiki-treenav-wrapper table {
@@ -78,7 +55,8 @@
 }
 
 #wiki-treenav-wrapper a.name.current {
-  color: red;
+  font-weight: 600;
+  color: inherit;
   pointer-events: none;
 }
 

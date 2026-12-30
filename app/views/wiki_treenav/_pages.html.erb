@@ -1,8 +1,9 @@
 <%
    depth = params[:depth].to_i
+   pages = local_assigns[:pages] || @pages
 %>
 
-<% @pages.each do |page| %>
+<% pages.each do |page| %>
 
 <tr id="treenav-<%= page.id %>" class="treenav-<%= @parent_id %> collapsed">
     <td style="padding-left: <%= 18 * depth %>px;">
@@ -26,14 +27,14 @@
 
         <span>
             <a class="name"
-               title="<%= page.title %>"
+               title="<%= page.pretty_title %>"
                href="<%=
                 url_for(
                     controller: :wiki,
                     action: "show",
                     project_id: @project.id,
                     id: page.title)%>">
-                <%= page.title %>
+                <%= page.pretty_title %>
             </a>
         </span>
     </td>

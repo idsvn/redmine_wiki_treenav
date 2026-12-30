@@ -6,7 +6,9 @@ class WikiTreenavController < ApplicationController
 
   def pages
     @parent_id = params[:id]
-    @pages = WikiPage.where(parent_id: @parent_id).order(Arel.sql('LOWER(title)').asc).all
+    # Addy: scoped to this project's wiki (upstream leaked titles across projects)
+    wiki = @project.wiki or return render_404
+    @pages = wiki.pages.where(parent_id: @parent_id).order(Arel.sql('LOWER(title)').asc).all
 
     render(partial: 'wiki_treenav/pages')
   end

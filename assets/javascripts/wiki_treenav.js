@@ -100,17 +100,14 @@ function expandWikiTreePageRow(row) {
 function getWikiTreeNavPosition() {
     if ('sessionStorage' in window) {
         const ids = sessionStorage.getItem(`${wikiTreeNavLocalStorageKey}-position`);
-        return ids.split(',');
+        return ids ? ids.split(',') : [];
     }
 
     return [];
 }
 
 function getWikiTreeNavState() {
-    if ('localStorage' in window) {
-        return localStorage.getItem(`${wikiTreeNavLocalStorageKey}-state`);
-    }
-
+    // Addy: the tree sits in the core sidebar, which has its own collapse.
     return 'expanded';
 }
 
@@ -128,6 +125,7 @@ function initialWikiTreePage() {
     }
 
     const wrapper = document.getElementById('wiki-treenav-wrapper');
+    if (!wrapper) { return; }
     if (wrapper.classList.contains('loaded')) {
         return;
     }
@@ -227,7 +225,7 @@ function updateWikiTreeNavIcon(icon) {
 document.addEventListener('DOMContentLoaded', function() {
     // Enable collapse function.
     const button = document.getElementById('wiki-treenav-switch-button');
-    button.addEventListener('click', toggleWikiTreeNav);
+    if (button) { button.addEventListener('click', toggleWikiTreeNav); }
 
     // Enable tree function.
     for (const ex of document.querySelectorAll('#wiki-treenav-wrapper .expander')) {
@@ -241,5 +239,5 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Enable collapsing button.
     const panel = document.getElementById('wiki-treenav-switch-panel');
-    panel.style.visibility = 'visible';
+    if (panel) { panel.style.visibility = 'visible'; }
 });

@@ -1,0 +1,34 @@
+<%# Addy: tree navigation inside the core wiki sidebar (hook view_wiki_show_sidebar_bottom). %>
+<% if @project && @project.module_enabled?(:wiki_treenav) && @project.wiki %>
+<%
+    roots = @project.wiki.pages.where(parent_id: nil).order(Arel.sql('LOWER(title)').asc).to_a
+
+    current_tree = []
+    if @page && !@page.new_record?
+        current_tree << @page.id
+        parent = @page.parent
+        while parent.present? do
+            current_tree.insert(0, parent.id)
+            parent = parent.parent
+        end
+    end
+%>
+
+<div id="wiki-treenav">
+    <div id="wiki-treenav-wrapper">
+        <table>
+            <tbody>
+                <%= render(partial: 'wiki_treenav/pages', locals: { pages: roots }) %>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script type="text/javascript">
+  document.addEventListener('DOMContentLoaded', function() {
+    // Open the branch of the page being viewed.
+    saveWikiTreeNavPosition(<%= raw current_tree.to_json %>);
+    initialWikiTreePage();
+  });
+</script>
+<% end %>
